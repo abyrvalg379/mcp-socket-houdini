@@ -198,7 +198,10 @@ def _kick_event_loop() -> None:
     a Houdini idle with no user input can leave jobs queued until the
     wait times out (TCP thread stalls, backlog fills, connects refused)."""
     try:
-        from PySide2 import QtCore
+        try:
+            from PySide2 import QtCore
+        except ImportError:  # Houdini 21+: PySide2 is gone, PySide6 ships instead
+            from PySide6 import QtCore
         app = QtCore.QCoreApplication.instance()
         if app is not None:
             QtCore.QCoreApplication.postEvent(
@@ -453,7 +456,10 @@ def _h_get_screenshot(params: dict) -> dict:
         # QWidget.grab() returns an all-black pixmap here: Houdini draws
         # natively, the Qt backing store stays empty. Physical screen
         # capture works (verified live 20.5.278).
-        from PySide2 import QtWidgets
+        try:
+            from PySide2 import QtWidgets
+        except ImportError:  # Houdini 21+: PySide2 is gone, PySide6 ships instead
+            from PySide6 import QtWidgets
         app = QtWidgets.QApplication.instance()
         scr = app.primaryScreen() if app else None
         if scr is None:
