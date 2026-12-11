@@ -30,12 +30,13 @@ class BridgeWindow(QtWidgets.QWidget):
     def __init__(self, parent=None):
         flags = QtCore.Qt.Window if parent else None
         super(BridgeWindow, self).__init__(parent, flags)
-        self.setWindowTitle("MCP Socket Houdini %s" % VERSION)
+        self.setWindowTitle("MCP Socket Houdini %s" % _bridge.VERSION)
         self.resize(380, 540)
 
         lay = QtWidgets.QVBoxLayout(self)
 
-        header = QtWidgets.QLabel("<b>MCP Socket Houdini %s</b>" % VERSION)
+        header = QtWidgets.QLabel("<b>MCP Socket Houdini %s</b>"
+                                  % _bridge.VERSION)
         lay.addWidget(header)
         self.status = QtWidgets.QLabel()
         self.status.setWordWrap(True)
